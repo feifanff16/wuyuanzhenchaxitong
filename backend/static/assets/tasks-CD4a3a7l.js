@@ -1,0 +1,1 @@
+import{V as e}from"./index-Dq4O1Un8.js";const a={create(t){return e.post("/tasks",t||{})},list(t){return e.get("/tasks",{params:t})},get(t){return e.get(`/tasks/${t}`)},update(t,s){return e.put(`/tasks/${t}`,s)},delete(t){return e.delete(`/tasks/${t}`)},summary(){return e.get("/tasks/summary")},batchDelete(t){return e.post("/tasks/batch-delete",{task_ids:t})}};export{a as t};

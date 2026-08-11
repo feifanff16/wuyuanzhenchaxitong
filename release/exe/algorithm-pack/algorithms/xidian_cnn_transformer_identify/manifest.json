@@ -1,0 +1,30 @@
+{
+  "algorithm_id": "xidian_cnn_transformer_identify",
+  "algorithm_name": "西电CNN-Transformer辐射源识别算法",
+  "algorithm_type": "recognition",
+  "version": "1.0.0",
+  "entry": "main.py",
+  "input_format": "sorting_result_csv",
+  "output_format": "recognition_result_csv",
+  "enabled": true,
+  "runtime_assets": ["radar_cnn_transformer.pth"],
+  "description": "CNN-Transformer 神经网络雷达型号识别（西电）。仅推理模式：必须提供有效的预训练 checkpoint 及其与训练一致的 class_names，仅在真实推理成功后产出识别结果。",
+  "param_metadata_defaults": {
+    "editable": true,
+    "description": "可编辑运行参数"
+  },
+  "params": {
+    "runtime_mode": "pretrained_inference",
+    "model_path": "radar_cnn_transformer.pth",
+    "library_summary_csv": "library/radar_library_summary.csv",
+    "max_seq_len": 128,
+    "confidence_threshold": 0.5
+  },
+  "param_metadata": {
+    "runtime_mode": { "label": "运行模式", "description": "算法运行模式，仅支持预训练推理" },
+    "model_path": { "label": "模型路径", "description": "CNN-Transformer 预训练权重文件路径" },
+    "library_summary_csv": { "label": "雷达库汇总", "description": "雷达库汇总 CSV 文件路径，提供型号类别信息" },
+    "max_seq_len": { "label": "最大序列长度", "description": "推理输入的最大脉冲序列长度", "min": 1, "max": 2048 },
+    "confidence_threshold": { "label": "置信度阈值", "description": "识别结果可信度的判定阈值，低于该值不输出型号", "min": 0, "max": 1 }
+  }
+}

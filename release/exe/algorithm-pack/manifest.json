@@ -1,0 +1,363 @@
+{
+  "generated_at": "2026-08-01T08:33:20.032275+00:00",
+  "algorithms": [
+    "chengdian1_recognition_v1",
+    "chengdian1_sorting_v1",
+    "chengdian2_recognition_v1",
+    "chengdian2_sorting_v1",
+    "pdw_cleaning_v1",
+    "xidian_cnn_transformer_identify",
+    "xidian_sorting",
+    "zhongshan_recognition_v1",
+    "zhongshan_sorting_v1"
+  ],
+  "files": [
+    {
+      "path": "algorithms/algorithm_registry.json",
+      "bytes": 2829,
+      "sha256": "a847f11515271d6af986fce0525f49bcef10cec868235446def2c783059bd5a1"
+    },
+    {
+      "path": "algorithms/chengdian1_identify/ceshi_with_recognition1.py",
+      "bytes": 78567,
+      "sha256": "d406e64830b21784f441983a0d8b57865155f666c0058bb24d519248840500fe"
+    },
+    {
+      "path": "algorithms/chengdian1_identify/connect_select_pro.py",
+      "bytes": 9988,
+      "sha256": "f771c3753d4ddb6fe1c1cd6f6fc9b604ee3cf600916156ecc2889ae1744f0b87"
+    },
+    {
+      "path": "algorithms/chengdian1_identify/main.py",
+      "bytes": 23111,
+      "sha256": "46d3be3be0158bbf7f02700f8a89a153f96aa497c9b26eae18dac9f05a0dad9c"
+    },
+    {
+      "path": "algorithms/chengdian1_identify/manifest.json",
+      "bytes": 1691,
+      "sha256": "e3895d49124ac4d8d2510b1f09a908278c582bc280ef9c4b21a7bca273ff1256"
+    },
+    {
+      "path": "algorithms/chengdian1_identify/radar_database.mat",
+      "bytes": 20264,
+      "sha256": "5c3220f2edb725e31dfbfa41bfd76901ffcb14e1d0a8f4729cf56e493ecc7f33"
+    },
+    {
+      "path": "algorithms/chengdian1_sorting/ceshi_sorting_only.py",
+      "bytes": 44964,
+      "sha256": "e25987892cbc3989a5e64ef09f3455ad9bf8ecc16153333bb0d1e740ec3e6bbe"
+    },
+    {
+      "path": "algorithms/chengdian1_sorting/connect_select_pro.py",
+      "bytes": 9988,
+      "sha256": "f771c3753d4ddb6fe1c1cd6f6fc9b604ee3cf600916156ecc2889ae1744f0b87"
+    },
+    {
+      "path": "algorithms/chengdian1_sorting/main.py",
+      "bytes": 11459,
+      "sha256": "44de49c2f6cc268008ecf343849709c22bb696697304588f9fcf60160cdfc395"
+    },
+    {
+      "path": "algorithms/chengdian1_sorting/manifest.json",
+      "bytes": 2605,
+      "sha256": "164940191aa4551af512a4dd3b9e75f4fd2547f7100d8a84e169b0a60a76b18e"
+    },
+    {
+      "path": "algorithms/chengdian2_identify/TestModel.py",
+      "bytes": 14242,
+      "sha256": "90039ea3018827884b356cbdc9f13f3105aa49aa8bc7e91017d720f611489467"
+    },
+    {
+      "path": "algorithms/chengdian2_identify/best_model4.pth",
+      "bytes": 390225,
+      "sha256": "1ff91ea68d7768f5873e199a076f607dd79a8f725ceaa95e8b12671e5074d75f"
+    },
+    {
+      "path": "algorithms/chengdian2_identify/best_model4_meta.npz",
+      "bytes": 850,
+      "sha256": "4414115d4e06598c529d7add65232cc6716022d7a08c48cfb41ff3e826ed14fa"
+    },
+    {
+      "path": "algorithms/chengdian2_identify/main.py",
+      "bytes": 24678,
+      "sha256": "f2cdd2fedf48f2c262ac7288e5ae9a7dc0f7303c955928c44f0e5dac4a51124d"
+    },
+    {
+      "path": "algorithms/chengdian2_identify/manifest.json",
+      "bytes": 1491,
+      "sha256": "e225910427ca8bdc99eef219d270c0abf2d01008f49dafb91617e2b4811ee30d"
+    },
+    {
+      "path": "algorithms/chengdian2_sorting/ClusteringandSorting.py",
+      "bytes": 38285,
+      "sha256": "53e797cfd2f3dc24d0686118c0f967a7da510dbcdda9a7111e57354493d49979"
+    },
+    {
+      "path": "algorithms/chengdian2_sorting/main.py",
+      "bytes": 24215,
+      "sha256": "ff6b185bd2800477ad6f375bb6a8355fcafac7f2bd2d57ec13950faeed41fb8e"
+    },
+    {
+      "path": "algorithms/chengdian2_sorting/manifest.json",
+      "bytes": 988,
+      "sha256": "a8ee06249961dc7e09a5a7b9f6a6b95296703a7cc8b660c7aaddea42e5cd1020"
+    },
+    {
+      "path": "algorithms/pdw_cleaning/main.py",
+      "bytes": 12561,
+      "sha256": "29fdf57a3f731910a8a3053a07158dd4295c7188e672eda45873ccf90bb55119"
+    },
+    {
+      "path": "algorithms/pdw_cleaning/manifest.json",
+      "bytes": 1958,
+      "sha256": "f85a573bcdbf2e4e57d2e1c72b02a3b21e1335bc9291d2606193b1363781c583"
+    },
+    {
+      "path": "algorithms/shared/connect_select_pro.py",
+      "bytes": 11010,
+      "sha256": "69ccbb569bef398b16beba33e2a087267e8f26dc49dc18df2f5146e01afada3d"
+    },
+    {
+      "path": "algorithms/shared/radar_library_labels.py",
+      "bytes": 4358,
+      "sha256": "3aadd1233221d6884f87153b3a7ca6350bb6e6c1130b5c19da487210e7d8d261"
+    },
+    {
+      "path": "algorithms/shared/units.py",
+      "bytes": 5136,
+      "sha256": "36d742bcccf31fc789a018470772673eb69d4abe2fe834da9fe81b3cc5738ce6"
+    },
+    {
+      "path": "algorithms/xidian_cnn_transformer_identify/cnn_transformer_radar_model-1.py",
+      "bytes": 29360,
+      "sha256": "62b78928675d7dc5ad3325acfc12707dcb172376612845e7516892ee647b0279"
+    },
+    {
+      "path": "algorithms/xidian_cnn_transformer_identify/main.py",
+      "bytes": 18557,
+      "sha256": "b52d6136465bd7ee0cc070e7fd64d4036000d2df644def191d996e53dbba8d8a"
+    },
+    {
+      "path": "algorithms/xidian_cnn_transformer_identify/manifest.json",
+      "bytes": 1620,
+      "sha256": "07516cb741be8ca56d4eb1051ba9958576bf42f027602c2a9087b1dfdfa8a01f"
+    },
+    {
+      "path": "algorithms/xidian_cnn_transformer_identify/radar_cnn_transformer.pth",
+      "bytes": 13341938,
+      "sha256": "2b77b2b7fa4314b5db07645827d0d35001ea718ef97db7e648e7bfbb12c447ce"
+    },
+    {
+      "path": "algorithms/xidian_real_time_signal_sorting/bayesian_pulse_sorting.py",
+      "bytes": 41599,
+      "sha256": "8f3d4c37d41c9f8f9430dfea17722a8711d683789330c22199412654c18b2e5c"
+    },
+    {
+      "path": "algorithms/xidian_real_time_signal_sorting/calibrate_constrained_merge.py",
+      "bytes": 13271,
+      "sha256": "fb81dce9d71d5018e93d8140414f64efc7efb70e003e8419033d8d7052c23962"
+    },
+    {
+      "path": "algorithms/xidian_real_time_signal_sorting/constrained_merge.py",
+      "bytes": 11128,
+      "sha256": "0ff337371c6aef27b7ca3f0015ec0ebf1473b154f1a3c31f244ed275204e272e"
+    },
+    {
+      "path": "algorithms/xidian_real_time_signal_sorting/generate_sorting_visualizations.py",
+      "bytes": 10684,
+      "sha256": "e43fe7cd99060d1bd72903209971e42b625c360963a83fd745bfaf964eba9cc2"
+    },
+    {
+      "path": "algorithms/xidian_real_time_signal_sorting/main.py",
+      "bytes": 14738,
+      "sha256": "2e09ace1c57daed0f243f000c9c9f11111cdeddf2085285c3eb127f5a84c6a74"
+    },
+    {
+      "path": "algorithms/xidian_real_time_signal_sorting/manifest.json",
+      "bytes": 1894,
+      "sha256": "552b62e491a93a6ba71ce7fc5c836937b9fc7126ba1a77049529f4096111da27"
+    },
+    {
+      "path": "algorithms/xidian_real_time_signal_sorting/paper_scene_utils.py",
+      "bytes": 1238,
+      "sha256": "54525e55a0ec6a69504169af39d0da8b76f71ef913edc409b54938c2f9f62523"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/main.py",
+      "bytes": 16776,
+      "sha256": "25566cd34f4e0c7899b34f2d8be1dbc477347270b30d39e85a0e934e7e3d0b92"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/manifest.json",
+      "bytes": 1509,
+      "sha256": "2a24f4071e63d3803e7a0fa60a9f99b8acbe4bbc7ff76825d0d94827bbbbd2ca"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/model.py",
+      "bytes": 11837,
+      "sha256": "1beddd14be10d079319ac91acfd23f299bec5f86667d680e47024371528494fa"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/rbirnn_model.pt",
+      "bytes": 40130521,
+      "sha256": "4fa4eb5cdd50f09487d52da2684f58a797ae9f7afbabf7502d0aa35069dd2ff6"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver1.csv",
+      "bytes": 2661176,
+      "sha256": "d4eb912539389a8157316343b67526154d6f495ba8c5ac3250847891e9d36112"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver10.csv",
+      "bytes": 499298,
+      "sha256": "e2f255e1b677a3e40a4b5e4b30f5a6ad2039cb1d49bef1937b331ea2149f738a"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver11.csv",
+      "bytes": 921274,
+      "sha256": "6613b88548b267c8ed9d01811a29440207405c6781c14512189ff73a46426e07"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver12.csv",
+      "bytes": 697599,
+      "sha256": "a7a776a6270f76a4e96404f6bee37a0934c212ccbe4fe920f1111d445520d7b1"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver13.csv",
+      "bytes": 259401,
+      "sha256": "f9840b8f1f3e26a39d095a098fd3a7df4f3f6b2d6fd2727f4b0a31f3ee918693"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver14.csv",
+      "bytes": 5947203,
+      "sha256": "fb5409bdaf7b76b15c15e8cd21b3220166116a1e12aac527b565b25a81f5f7e1"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver15.csv",
+      "bytes": 1187762,
+      "sha256": "14df46f3ff3ffb281bb9ae3be95c470ad7bf6ad49d29babe25723504cf98949f"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver16.csv",
+      "bytes": 547366,
+      "sha256": "31d59399b9b2db38f8194dd2afde54526459fafddb4a6cf2fea6fdcca4819572"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver17.csv",
+      "bytes": 1829191,
+      "sha256": "e03177520ac515b909d28214ea5c6dae911998d00540a55356ba2ed66eacbe76"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver18.csv",
+      "bytes": 718554,
+      "sha256": "668b1a5c70b3e11004cdebcec056eca6d3af1274551442645bb7e16fe6ea7249"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver19.csv",
+      "bytes": 3252835,
+      "sha256": "82730471b008d01f3ea76b948c8f8472cb4b5db602162081b7a3108652e46dfd"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver2.csv",
+      "bytes": 953299,
+      "sha256": "ac5b9761b5e16d295c08d62af42ab77b918f6021258744af5215a3bc5e32541e"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver3.csv",
+      "bytes": 518052,
+      "sha256": "6813d5a08dc976ccc0f79d4fe3dda82612597b087a8848f8ebe367a9b6d9efdb"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver4.csv",
+      "bytes": 3761762,
+      "sha256": "99e2e09abe647b1c679c418ba9690e81d8204e7ad65f9b6e3d15799fbd85f990"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver5.csv",
+      "bytes": 3676038,
+      "sha256": "b74b01646afe1eb61bd07a9d57b8ec2e69f88734638ebed28c22e94659d5b7c6"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver6.csv",
+      "bytes": 543295,
+      "sha256": "f20108a38fa9e8380bd9d68c1ed59b74dcc6ef68c3b7ff9ab64f9a47b26c4536"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver7.csv",
+      "bytes": 392117,
+      "sha256": "4526b5a13820f551ea201e4481f2f9dda46a005d086f1932fc93ade49446c5d3"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver8.csv",
+      "bytes": 88923,
+      "sha256": "275aac29447d8b6fe6926698a2d79351b38589bd2447391cb3649398c6fda49e"
+    },
+    {
+      "path": "algorithms/zhongshan_identify/train_data/PDW_receiver9.csv",
+      "bytes": 2281447,
+      "sha256": "1e03d7655742998ba1563e82fbadf2c6f8fa5a5904e92b0cbca96957a8c47fce"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/main.py",
+      "bytes": 12358,
+      "sha256": "bcc214b67736eb30d8929324b2307a2921120e9dc95afb73bc59391a0d4b793b"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/main4.py",
+      "bytes": 10859,
+      "sha256": "35e2214057680be7d37769be0f9a9f9f131e0193d125ef0477f44c353b741ae9"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/manifest.json",
+      "bytes": 1903,
+      "sha256": "7c074a1544bbf4436d084dd2670ba62dc61528f44844f448caa8fbea31379907"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/radar_clustering/__init__.py",
+      "bytes": 750,
+      "sha256": "64da41b9dc3d3bd9582eed418673bbb67a756fab50894e060ceb29953d78d04d"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/radar_clustering/clique_main2.py",
+      "bytes": 12093,
+      "sha256": "c101b85eb70dc63f33142883f0d7eabbd36fc3d9136fa4eda08812ae2a37acf9"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/radar_clustering/clique_refine.py",
+      "bytes": 2111,
+      "sha256": "f9baf2cfc13e2c43e57cff6c471726f0cc3002aed09d6299b0e2b87c93eca38c"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/radar_clustering/cluster_feature_stat.py",
+      "bytes": 2052,
+      "sha256": "ce915111d78afa75b3ba2e309dc35174a9ee87b515960c3957d1d3419b283d5e"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/radar_clustering/data_cluster_blending.py",
+      "bytes": 5233,
+      "sha256": "3f9938be536ef7462684d0d4668974eb139adb49282bc49e13f6807b868c47d7"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/radar_clustering/data_outlier_classify.py",
+      "bytes": 4333,
+      "sha256": "1363f2a9aeedc9b825ab7792758d5e96f8c34621f03d6d2774d019cda85dc2e7"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/radar_clustering/draw3d.py",
+      "bytes": 2310,
+      "sha256": "f1f73ed5f0180e46e94767e839a7251dd3cc0c1b09a94fd05c3a629161894bcc"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/radar_clustering/merge_cluster.py",
+      "bytes": 2533,
+      "sha256": "08764d7141591ac9974ddf25424642b5f901804874bba473f59059f39937754f"
+    },
+    {
+      "path": "algorithms/zhongshan_sorting/radar_clustering/sort_accuracy.py",
+      "bytes": 2522,
+      "sha256": "f37f6ba622d5349ea4814c03c7973deb05358c11416acf7853234a1cac2a85e6"
+    }
+  ],
+  "total_bytes": 85177782,
+  "pack_sha256": "d65c6e939d89e98d5bf13951bdc63666d8561c37f00a5e2251a25c63b12fb3f2"
+}

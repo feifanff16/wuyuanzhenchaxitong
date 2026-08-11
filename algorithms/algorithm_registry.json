@@ -1,0 +1,103 @@
+{
+  "active_sorting": "zhongshan_sorting_v1",
+  "active_recognition": "zhongshan_recognition_v1",
+  "active_clean": "pdw_cleaning_v1",
+  "algorithms_root": ".",
+  "params": {
+    "pdw_cleaning_v1": {
+      "structureGapThreshold": 0.00055,
+      "doaBinDeg": 0.9,
+      "logPwBin": 0.065,
+      "logPaBin": 0.055,
+      "paLowThreshold": 0.03,
+      "pwLowThresholdUs": 0.75,
+      "pwHighThresholdUs": 30.0,
+      "outlier_z_cutoff": 9.0
+    },
+    "xidian_sorting": {
+      "coarse_cluster_count": 20,
+      "bgm_sample_size": 18000,
+      "bgm_max_components": 2,
+      "bgm_max_iter": 180,
+      "graph_merge_rounds": 1,
+      "graph_min_merge_fraction": 0.06,
+      "graph_edge_threshold": 0.93,
+      "global_merge_distance_factor": 1.2,
+      "graph_neighbor_k": 6,
+      "bayes_merge_weight": 0.15,
+      "group_min_compatibility": 0.55,
+      "max_dispersion_growth": 1.45,
+      "max_conflict_fraction": 0.1,
+      "auto_search_enabled": false,
+      "random_state": 42,
+      "confidence": 0.85
+    },
+    "zhongshan_sorting_v1": {
+      "main_cluster_toa_res_s": 0.05,
+      "main_cluster_doa_res_deg": 1,
+      "main_cluster_rf_res_hz": 1000000.0,
+      "main_cluster_pw_res_s": 1e-06,
+      "main_cluster_pa_res": 100
+    },
+    "zhongshan_recognition_v1": {
+      "model_path": "rbirnn_model.pt",
+      "train_data_dir": "train_data",
+      "seq_len": 512,
+      "device": "auto",
+      "torch_num_threads": 1,
+      "confidence": 0.85
+    },
+    "chengdian1_sorting_v1": {
+      "pri_min": 0.5,
+      "pri_max": 2000,
+      "theta": 0.2,
+      "block_combine_num": 2,
+      "con_num": 3,
+      "pulse_num_thr": 40,
+      "space": 60,
+      "jit_num": 4,
+      "merge_doa": 0.3,
+      "merge_pri": 0.05,
+      "overlap": 0.3,
+      "confidence": 0.85
+    },
+    "chengdian2_sorting_v1": {
+      "thresholds_CF": 1000.0,
+      "thresholds_PW": 0.05,
+      "thresholds_DOA": 1.5
+    },
+    "chengdian2_recognition_v1": {
+      "runtime_mode": "pretrained_inference",
+      "model_path": "best_model4.pth",
+      "metadata_path": "best_model4_meta.npz",
+      "window_size": 128,
+      "step": 64,
+      "batch_size": 256
+    },
+    "chengdian1_recognition_v1": {
+      "pri_min": 0.5,
+      "pri_max": 2000,
+      "theta": 0.2,
+      "block_combine_num": 2,
+      "con_num": 3,
+      "pulse_num_thr": 40,
+      "space": 60,
+      "jit_num": 4
+    },
+    "xidian_cnn_transformer_identify": {
+      "runtime_mode": "pretrained_inference",
+      "model_path": "radar_cnn_transformer.pth",
+      "library_summary_csv": "library/radar_library_summary.csv",
+      "max_seq_len": 128,
+      "confidence_threshold": 0.5
+    },
+    "parameter_contract_remote": {
+      "threshold": 0.7,
+      "fixed_mode": "safe"
+    },
+    "remote_audit_test": {
+      "threshold": 0.7,
+      "api_token": "parameter-secret"
+    }
+  }
+}

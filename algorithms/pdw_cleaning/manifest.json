@@ -1,0 +1,63 @@
+{
+  "algorithm_id": "pdw_cleaning_v1",
+  "algorithm_name": "PDW结构间隙离群点清洗",
+  "algorithm_type": "clean",
+  "version": "1.0.0",
+  "entry": "main.py",
+  "input_format": "standard_pdw_csv",
+  "output_format": "clean_result_csv_and_noise_csv",
+  "enabled": true,
+  "description": "Standard PDW cleaning adapter using original scene-structure gap and PA/PW threshold rules.",
+  "param_metadata_defaults": {
+    "editable": true,
+    "description": "可编辑运行参数"
+  },
+  "params": {
+    "structureGapThreshold": 0.00055,
+    "doaBinDeg": 0.9,
+    "logPwBin": 0.065,
+    "logPaBin": 0.055,
+    "paLowThreshold": 0.03,
+    "pwLowThresholdUs": 0.75,
+    "pwHighThresholdUs": 30.0,
+    "outlier_z_cutoff": 9.0
+  },
+  "param_metadata": {
+    "structureGapThreshold": {
+      "label": "结构连续性阈值 (s)",
+      "description": "相邻脉冲允许的最大时间间隔，单位秒",
+      "min": 0,
+      "max": 0.01
+    },
+    "doaBinDeg": {
+      "label": "DOA 分箱角度 (°)",
+      "description": "方位角直方图分箱宽度，单位度"
+    },
+    "logPwBin": {
+      "label": "log(PW) 分箱",
+      "description": "对数脉宽直方图分箱宽度"
+    },
+    "logPaBin": {
+      "label": "log(PA) 分箱",
+      "description": "对数幅度直方图分箱宽度"
+    },
+    "paLowThreshold": {
+      "label": "PA 低阈值",
+      "description": "幅度低于该值的脉冲视为噪声"
+    },
+    "pwLowThresholdUs": {
+      "label": "PW 低阈值 (μs)",
+      "description": "脉宽低于该值（微秒）的脉冲视为噪声"
+    },
+    "pwHighThresholdUs": {
+      "label": "PW 高阈值 (μs)",
+      "description": "脉宽高于该值（微秒）的脉冲视为噪声"
+    },
+    "outlier_z_cutoff": {
+      "label": "离群点 Z 阈值",
+      "description": "离群点判定的 Z-Score 截断阈值",
+      "min": 1,
+      "max": 100
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "algorithm_id": "chengdian1_recognition_v1",
+  "algorithm_name": "成电1辐射源识别算法",
+  "algorithm_type": "recognition",
+  "version": "1.0.0",
+  "entry": "main.py",
+  "input_format": "sorting_result_csv",
+  "output_format": "recognition_result_csv",
+  "enabled": true,
+  "runtime_assets": ["radar_database.mat"],
+  "description": "Adapter for chengdian1 ceshi_with_recognition1.py without modifying the original algorithm file.",
+  "param_metadata_defaults": {
+    "editable": true,
+    "description": "可编辑运行参数"
+  },
+  "params": {
+    "pri_min": 0.5,
+    "pri_max": 2000,
+    "theta": 0.2,
+    "block_combine_num": 2,
+    "con_num": 3,
+    "pulse_num_thr": 40,
+    "space": 60,
+    "jit_num": 4
+  },
+  "param_metadata": {
+    "pri_min": { "label": "PRI最小值 (μs)", "description": "脉冲重复间隔最小值，用于 PRI 直方图统计", "min": 0 },
+    "pri_max": { "label": "PRI最大值 (μs)", "description": "脉冲重复间隔最大值", "min": 1000, "max": 20000 },
+    "theta": { "label": "关联门限 θ", "description": "PRI 分组门限宽度", "min": 0, "max": 1 },
+    "block_combine_num": { "label": "块合并数", "description": "PRI 直方图块合并数量", "min": 1, "max": 10 },
+    "con_num": { "label": "连续数", "description": "连续脉冲数阈值", "min": 1, "max": 10 },
+    "pulse_num_thr": { "label": "脉冲数阈值", "description": "最小脉冲数要求", "min": 1, "max": 100 },
+    "space": { "label": "空间阈值 (μs)", "description": "时间空间阈值", "min": 0, "max": 10000 },
+    "jit_num": { "label": "抖动阈值 (μs)", "description": "PRI 抖动容限", "min": 0, "max": 2000 }
+  }
+}

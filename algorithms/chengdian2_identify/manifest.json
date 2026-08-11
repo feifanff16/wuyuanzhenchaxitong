@@ -1,0 +1,59 @@
+{
+  "algorithm_id": "chengdian2_recognition_v1",
+  "algorithm_name": "成电2辐射源识别算法",
+  "algorithm_type": "recognition",
+  "version": "1.0.0",
+  "entry": "main.py",
+  "input_format": "sorting_result_csv",
+  "output_format": "recognition_result_csv",
+  "enabled": true,
+  "runtime_assets": [
+    "best_model4.pth",
+    "best_model4_meta.npz"
+  ],
+  "description": "Inference-only adapter for the pretrained chengdian2 neural recognition model. It loads best_model4.pth and never starts training.",
+  "param_metadata_defaults": {
+    "editable": true,
+    "description": "可编辑运行参数"
+  },
+  "params": {
+    "runtime_mode": "pretrained_inference",
+    "model_path": "best_model4.pth",
+    "metadata_path": "best_model4_meta.npz",
+    "window_size": 128,
+    "step": 64,
+    "batch_size": 256
+  },
+  "param_metadata": {
+    "runtime_mode": {
+      "label": "运行模式",
+      "description": "算法运行模式，仅支持预训练推理"
+    },
+    "model_path": {
+      "label": "模型路径",
+      "description": "预训练模型权重文件路径"
+    },
+    "metadata_path": {
+      "label": "元数据路径",
+      "description": "模型配套的元数据文件路径（含类别信息等）"
+    },
+    "window_size": {
+      "label": "窗口大小",
+      "description": "推理时滑窗的窗口长度",
+      "min": 1,
+      "max": 4096
+    },
+    "step": {
+      "label": "步长",
+      "description": "滑窗推理的步长",
+      "min": 1,
+      "max": 4096
+    },
+    "batch_size": {
+      "label": "批次大小",
+      "description": "推理时单次前向的样本批量大小",
+      "min": 1,
+      "max": 4096
+    }
+  }
+}

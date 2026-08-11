@@ -1,0 +1,54 @@
+{
+  "algorithm_id": "zhongshan_sorting_v1",
+  "algorithm_name": "脉冲动态关联分选算法",
+  "algorithm_type": "sorting",
+  "version": "1.0.0",
+  "entry": "main.py",
+  "input_format": "pdw_csv_or_standard_pdw_csv",
+  "output_format": "sorting_result_csv",
+  "enabled": true,
+  "description": "Platform adapter for the Zhongshan University clique-based pulse sorting algorithm.",
+  "param_metadata_defaults": {
+    "editable": true,
+    "description": "可编辑运行参数"
+  },
+  "params": {
+    "main_cluster_toa_res_s": 0.05,
+    "main_cluster_doa_res_deg": 1,
+    "main_cluster_rf_res_hz": 1000000.0,
+    "main_cluster_pw_res_s": 1e-06,
+    "main_cluster_pa_res": 100
+  },
+  "param_metadata": {
+    "main_cluster_toa_res_s": {
+      "label": "主聚类TOA分辨率 (s)",
+      "description": "主聚类阶段 default_res 的 TOA 网格分辨率，单位秒；来源：中山分选设置.pdf",
+      "min": 0.01,
+      "max": 0.1
+    },
+    "main_cluster_doa_res_deg": {
+      "label": "主聚类DOA分辨率 (°)",
+      "description": "主聚类阶段 default_res 的 DOA 网格分辨率，单位度；来源：中山分选设置.pdf",
+      "min": 1,
+      "max": 5
+    },
+    "main_cluster_rf_res_hz": {
+      "label": "主聚类RF分辨率 (Hz)",
+      "description": "主聚类阶段 default_res 的 RF 网格分辨率，单位 Hz；来源：中山分选设置.pdf",
+      "min": 1000000.0,
+      "max": 100000000.0
+    },
+    "main_cluster_pw_res_s": {
+      "label": "主聚类PW分辨率 (s)",
+      "description": "主聚类阶段 default_res 的 PW 网格分辨率，单位秒；来源：中山分选设置.pdf",
+      "min": 1e-06,
+      "max": 5e-05
+    },
+    "main_cluster_pa_res": {
+      "label": "主聚类PA分辨率",
+      "description": "主聚类阶段 default_res 的 PA 网格分辨率；来源：中山分选设置.pdf",
+      "min": 1,
+      "max": 500
+    }
+  }
+}

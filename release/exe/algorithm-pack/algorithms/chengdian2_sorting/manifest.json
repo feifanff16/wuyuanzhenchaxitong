@@ -1,0 +1,25 @@
+{
+  "algorithm_id": "chengdian2_sorting_v1",
+  "algorithm_name": "基于多维参数聚簇分布的雷达辐射源分选算法",
+  "algorithm_type": "sorting",
+  "version": "1.0.0",
+  "entry": "main.py",
+  "input_format": "pdw_csv_or_standard_pdw_csv",
+  "output_format": "sorting_result_csv",
+  "enabled": true,
+  "description": "Adapter for chengdian2 ClusteringandSorting.py without modifying the original algorithm file.",
+  "param_metadata_defaults": {
+    "editable": true,
+    "description": "可编辑运行参数"
+  },
+  "params": {
+    "thresholds_CF": 1000.0,
+    "thresholds_PW": 0.05,
+    "thresholds_DOA": 1.5
+  },
+  "param_metadata": {
+    "thresholds_CF": { "label": "CF阈值", "description": "载频（CF）阈值", "min": 800, "max": 1300 },
+    "thresholds_PW": { "label": "PW阈值", "description": "脉宽（PW）阈值", "min": 0.02, "max": 0.08 },
+    "thresholds_DOA": { "label": "DOA阈值", "description": "方位角（DOA）阈值", "min": 1, "max": 2 }
+  }
+}
