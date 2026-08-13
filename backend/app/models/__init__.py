@@ -10,6 +10,7 @@ from app.models.emitter import EmitterInfo, EmitterActivity
 from app.models.report import ReportRecord
 from app.models.log import OperationLog
 from app.models.radar_library import RadarLibraryVersion, RadarModelEntry
+from app.models.training import RecognitionModelVersion, RecognitionTrainingJob
 
 __all__ = [
     "BaseModel",
@@ -26,4 +27,6 @@ __all__ = [
     "OperationLog",
     "RadarLibraryVersion",
     "RadarModelEntry",
+    "RecognitionTrainingJob",
+    "RecognitionModelVersion",
 ]

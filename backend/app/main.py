@@ -14,7 +14,7 @@ from slowapi import _rate_limit_exceeded_handler
 from app.core.config import settings
 from app.core.database import engine, Base
 from app.utils.limiter import limiter
-from app.api import auth, tasks, data, analysis, results, emitters, reports, admin, lab, storage_admin, validation_legacy, ws, algorithms, radar_library
+from app.api import auth, tasks, data, analysis, results, emitters, reports, admin, lab, storage_admin, validation_legacy, ws, algorithms, radar_library, recognition_training
 
 
 logger = logging.getLogger(__name__)
@@ -161,6 +161,7 @@ app.include_router(lab.router)
 app.include_router(algorithms.router)
 app.include_router(validation_legacy.router)
 app.include_router(radar_library.router)
+app.include_router(recognition_training.router)
 app.include_router(ws.router)
 
 # ── 生产模式：挂载前端静态文件 ──

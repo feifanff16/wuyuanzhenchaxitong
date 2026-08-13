@@ -104,6 +104,7 @@ import {
   Search,
   Setting,
   Share,
+  TrendCharts,
   Upload,
   User,
   VideoPlay,
@@ -129,6 +130,7 @@ const verificationItems = [
   { path: '/verification/clean', label: '数据清洗', icon: Brush },
   { path: '/verification/sorting', label: '辐射源分选', icon: Share },
   { path: '/verification/recognition', label: '辐射源识别', icon: Search },
+  { path: '/verification/recognition-training', label: '识别模型训练', icon: TrendCharts },
 ]
 
 const isAdmin = computed(() => store.currentUser?.role === 'admin')
@@ -136,7 +138,8 @@ const isAdmin = computed(() => store.currentUser?.role === 'admin')
 const verificationNavItems = computed(() => verificationItems)
 
 function isActive(path: string) {
-  return route.path.startsWith(path.split('/:')[0])
+  if (!path) return false
+  return route.path === path || route.path.startsWith(`${path}/`)
 }
 
 async function handleUserCommand(cmd: string) {

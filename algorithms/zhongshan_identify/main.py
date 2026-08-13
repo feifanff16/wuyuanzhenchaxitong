@@ -112,6 +112,20 @@ def _cluster_number(value: Any) -> int:
     return int(digits or 0)
 
 
+def _truth_to_radar_ids(values: Any, labels_csv: str | None) -> pd.Series:
+    numeric = _to_float(values)
+    if numeric.notna().any():
+        return numeric.fillna(0).astype(int)
+    if not labels_csv:
+        return pd.Series(0, index=values.index if hasattr(values, "index") else None)
+    by_name: dict[str, int] = {}
+    for row in _LABELS.load_radar_library_labels(labels_csv):
+        radar_id = int(row["radar_id"])
+        by_name[str(row["canonical_name"]).strip()] = radar_id
+        by_name[str(row["display_name"]).strip()] = radar_id
+    return values.map(lambda value: by_name.get(str(value).strip(), 0)).astype(int)
+
+
 def _first_column(source: pd.DataFrame, candidates: list[str]) -> str | None:
     normalized = {str(column).strip().lower(): column for column in source.columns}
     for candidate in candidates:
@@ -121,14 +135,14 @@ def _first_column(source: pd.DataFrame, candidates: list[str]) -> str | None:
     return None
 
 
-def _prepare_sorted_native(source: pd.DataFrame) -> tuple[pd.DataFrame, bool]:
+def _prepare_sorted_native(source: pd.DataFrame, labels_csv: str | None = None) -> tuple[pd.DataFrame, bool]:
     toa_col = _first_column(source, ["toa_s", "toa_us", "TOA(s)", "TOA", "toa"])
     rf_col = _first_column(source, ["rf_MHz", "CF(Hz)", "CF", "RF", "rf"])
     pw_col = _first_column(source, ["pw_us", "PW(s)", "PW", "pw"])
     doa_col = _first_column(source, ["doa_deg", "DOA(deg)", "DOA", "doa"])
     pa_col = _first_column(source, ["pa_dBm", "PA", "pa"])
-    cluster_col = _first_column(source, ["emitter_cluster_id", "label", "SortLabel", "cluster_id", "ID"])
-    truth_col = _first_column(source, ["RadarID", "radar_id", "true_label", "emitter_id"])
+    cluster_col = _first_column(source, ["emitter_cluster_id", "label", "SortLabel", "cluster_id", "ID", "dakd ID", "dzkd ID", "DZKD类型", "型号"])
+    truth_col = _first_column(source, ["RadarID", "radar_id", "true_label", "emitter_id", "dakd ID", "dzkd ID", "DZKD类型", "型号"])
     missing = [
         name
         for name, column in {
@@ -157,7 +171,7 @@ def _prepare_sorted_native(source: pd.DataFrame) -> tuple[pd.DataFrame, bool]:
     truth = source[truth_col] if has_truth else 0
     native = pd.DataFrame(
         {
-            "RadarID": _to_float(truth).fillna(0).astype(int) if not isinstance(truth, int) else 0,
+            "RadarID": _truth_to_radar_ids(truth, labels_csv) if not isinstance(truth, int) else 0,
             "TOA": toa_seconds,
             "DOA": _to_float(source[doa_col]),
             "CF": cf_hz,
@@ -276,8 +290,13 @@ def _predict(
     labels_csv = params.get("_radar_library_labels_csv")
     if not labels_csv:
         raise ValueError("platform did not provide _radar_library_labels_csv")
+    active_label_names = {
+        index: RADAR_LABEL_NAMES[index]
+        for index in range(int(num_classes))
+        if index in RADAR_LABEL_NAMES
+    }
     class_radar_ids = _LABELS.validate_indexed_label_names(
-        RADAR_LABEL_NAMES,
+        active_label_names,
         int(num_classes),
         labels_csv,
     )
@@ -348,8 +367,11 @@ def run(config: dict) -> dict:
     result_dir = output_dir
     result_dir.mkdir(parents=True, exist_ok=True)
 
+    labels_csv = params.get("_radar_library_labels_csv")
+    if not labels_csv:
+        raise ValueError("platform did not provide _radar_library_labels_csv")
     source = pd.read_csv(input_file, encoding="utf-8-sig")
-    native, has_truth = _prepare_sorted_native(source)
+    native, has_truth = _prepare_sorted_native(source, str(labels_csv))
     native_csv = result_dir / f"{algorithm_id}_sorted_native.csv"
     native.to_csv(native_csv, index=False, encoding="utf-8-sig")
 

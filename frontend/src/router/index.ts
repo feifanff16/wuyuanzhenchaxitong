@@ -97,6 +97,12 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/verification/RecognitionVerifyView.vue'),
         meta: { title: '辐射源识别' },
       },
+      {
+        path: 'verification/recognition-training',
+        name: 'RecognitionTraining',
+        component: () => import('@/views/RecognitionTrainingView.vue'),
+        meta: { title: '识别模型训练' },
+      },
     ],
   },
   {

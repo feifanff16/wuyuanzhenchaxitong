@@ -431,11 +431,19 @@ const POLL_HARD_TIMEOUT_SECONDS = 1900
 async function pollRun(runId: string) { const pollStartedAt = Date.now(); for (;;) { await new Promise(resolve => setTimeout(resolve, 1200)); const { data } = await client.get(`/lab/runs/${runId}`, { timeout: 60000 }); runResponse.value = markRaw(data); const status = String(data.status || '').toLowerCase(); if (status === 'running' || status === 'queued') { progress.value = Math.min(90, progress.value + 8); if ((Date.now() - pollStartedAt) / 1000 > POLL_HARD_TIMEOUT_SECONDS) { client.post(`/lab/runs/${runId}/cancel`, {}, { timeout: 60000 }).catch(() => {}); throw new Error(`清洗运行超时（>${POLL_HARD_TIMEOUT_SECONDS}s），已自动取消。`) } continue } if (status === 'success') { progress.value = 100; runText.value = '清洗完成'; ElMessage.success('清洗完成'); return } if (status === 'failed') throw new Error(data.error || '清洗失败'); if (status === 'cancelled') { progress.value = 100; runText.value = '运行已停止'; return } } }
 function parseCsv(text: string): Row[] { const lines = text.replace(/^\ufeff/, '').split(/\r?\n/).filter(Boolean); if (!lines.length) return []; const headers = splitCsvLine(lines[0]); return lines.slice(1).map(line => { const cells = splitCsvLine(line); const row: Row = {}; headers.forEach((h, i) => row[h] = cells[i] ?? ''); return normalizeRow(row) }) }
 // splitCsvLine 已从 composable 导入
-function normalizeRow(row: Row) { const pick = (...keys: string[]) => keys.map(k => row[k]).find(v => v !== undefined && v !== ''); const noise = pick('is_noise', 'noise', 'noise_flag', 'noise_label', 'isNoise'); return { pulse_index: pick('pulse_index', 'PulseIndex', '序号', 'ID') ?? '', toa_us: toNumber(pick('toa_s', 'toa_us', 'TOA', 'toa', '到达时间')), rf_MHz: toNumber(pick('rf_MHz', 'RF', 'CF', 'rf', '载频')), pw_us: toNumber(pick('pw_us', 'PW', 'pw', '脉宽')), pa_dBm: toNumber(pick('pa_dBm', 'PA', 'pa', '幅度')), doa_deg: toNumber(pick('doa_deg', 'DOA', 'doa', '方位')), is_noise: noise !== undefined && noise !== '' ? noise : '', ...row } }
-function toCsv(rows: Row[]) { const headers = ['pulse_index', 'toa_us', 'rf_MHz', 'pw_us', 'pa_dBm', 'doa_deg', 'is_noise']; return [headers.join(',')].concat(rows.map(r => headers.map(h => csvEscape(r[h])).join(','))).join('\n') }
+function normalizeRow(row: Row) {
+  const pick = (...keys: string[]) => keys.map(k => row[k]).find(v => v !== undefined && v !== '')
+  const noise = pick('is_noise', 'noise', 'noise_flag', 'noise_label', 'isNoise')
+  const rawToaS = pick('toa_s', 'TOA', 'toa', '到达时间')
+  const rawToaUs = pick('toa_us')
+  const toaS = rawToaS !== undefined ? toNumber(rawToaS) : convertUsToSeconds(rawToaUs)
+  return { pulse_index: pick('pulse_index', 'PulseIndex', '序号', 'ID') ?? '', toa_s: toaS, toa_us: rawToaUs !== undefined ? toNumber(rawToaUs) : toNumber(rawToaS), rf_MHz: toNumber(pick('rf_MHz', 'RF', 'CF', 'rf', '载频')), pw_us: toNumber(pick('pw_us', 'PW', 'pw', '脉宽')), pa_dBm: toNumber(pick('pa_dBm', 'PA', 'pa', '幅度')), doa_deg: toNumber(pick('doa_deg', 'DOA', 'doa', '方位')), is_noise: noise !== undefined && noise !== '' ? noise : '', ...row }
+}
+function toCsv(rows: Row[]) { const headers = ['pulse_index', 'toa_s', 'rf_MHz', 'pw_us', 'pa_dBm', 'doa_deg', 'is_noise']; return [headers.join(',')].concat(rows.map(r => headers.map(h => csvEscape(r[h])).join(','))).join('\n') }
 function downloadCleanResult(type: string) { const r = runId.value; if (r) window.open('/api/lab/runs/' + r + '/download' + (type === 'noise' ? '?type=noise' : ''), '_blank') }
 // csvEscape 已从 composable 导入
 function toNumber(value: any) { const n = Number(value); return Number.isFinite(n) ? n : value }
+function convertUsToSeconds(value: any) { const n = Number(value); return Number.isFinite(n) ? n / 1_000_000 : value }
 function validateCleanParam(_key: string, val: number, min: number | undefined, max: number | undefined, event?: FocusEvent) {
   const prev = previousInputNumber(event)
   const restore = Number.isFinite(prev) ? prev : val
